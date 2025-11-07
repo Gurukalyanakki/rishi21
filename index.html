@@ -30,7 +30,13 @@
         .container {
             max-width: 1280px;
             margin: 0 auto;
-            padding: 3rem 1.5rem 8rem;
+            padding: 3rem 1.5rem 5rem;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 2rem 1rem 4rem;
+            }
         }
 
         .hero-grid {
@@ -272,7 +278,7 @@
             position: relative;
             width: 100%;
             height: auto;
-            aspect-ratio: 1;
+            aspect-ratio: 16 / 9;
             object-fit: cover;
             border-radius: 1.5rem;
             box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
@@ -282,8 +288,16 @@
                         linear-gradient(45deg, #ec4899, #8b5cf6, #3b82f6, #ec4899) border-box;
             background-size: 300% 300%;
             animation: borderGlow 4s ease infinite;
+            display: block;
+            max-width: 100%;
         }
-        
+
+        @media (max-width: 640px) {
+            .photo {
+                aspect-ratio: 4 / 3;
+            }
+        }
+
         @keyframes borderGlow {
             0%, 100% { background-position: 0% 50%; }
             50% { background-position: 100% 50%; }
@@ -417,60 +431,184 @@
             bottom: 0;
             left: 0;
             right: 0;
-            padding: 1.5rem 1rem;
-            background: rgba(255, 255, 255, 0.8);
+            padding: 0.5rem 1rem;
+            background: rgba(255, 255, 255, 0.85);
             backdrop-filter: blur(8px);
             border-top: 1px solid #e9d5ff;
             z-index: 10;
         }
 
+        @media (max-width: 768px) {
+            .footer {
+                padding: 0.4rem 0.5rem;
+            }
+        }
+
         .hearts-container {
             display: flex;
             justify-content: center;
-            gap: 1rem;
-            margin-bottom: 0.75rem;
-            height: 60px;
+            gap: 0.5rem;
+            margin-bottom: 0.25rem;
+            height: 35px;
             position: relative;
+            transition: transform 0.3s ease;
+            background: radial-gradient(ellipse at center, rgba(255, 0, 100, 0.08) 0%, transparent 70%);
+            border-radius: 50px;
+            padding: 0 2rem;
+        }
+
+        .hearts-container:hover {
+            transform: scale(1.05);
+            background: radial-gradient(ellipse at center, rgba(255, 0, 100, 0.12) 0%, transparent 70%);
+        }
+
+        .hearts-container:hover .heart {
+            animation-duration: 2.5s, 1s;
+        }
+
+        @media (max-width: 768px) {
+            .hearts-container {
+                height: 30px;
+                gap: 0.3rem;
+                padding: 0 1rem;
+            }
         }
 
         .heart {
-            font-size: 1.5rem;
+            font-size: 1.2rem;
             position: absolute;
             animation: floatHeart 3s ease-out infinite;
             opacity: 0;
+            filter: drop-shadow(0 0 8px rgba(255, 0, 100, 0.8))
+                    drop-shadow(0 0 15px rgba(255, 0, 100, 0.4));
+            transform-origin: center;
         }
 
-        .heart:nth-child(1) { animation-delay: 0s; left: 20%; }
-        .heart:nth-child(2) { animation-delay: 0.6s; left: 30%; }
-        .heart:nth-child(3) { animation-delay: 1.2s; left: 40%; }
-        .heart:nth-child(4) { animation-delay: 1.8s; left: 50%; }
-        .heart:nth-child(5) { animation-delay: 2.4s; left: 60%; }
+        @media (max-width: 768px) {
+            .heart {
+                font-size: 1rem;
+            }
+        }
+
+        .heart:nth-child(1) { 
+            animation-delay: 0s; 
+            left: 20%;
+            animation-name: floatHeart, heartPulse;
+            animation-duration: 3s, 1.5s;
+            animation-timing-function: ease-out, ease-in-out;
+            animation-iteration-count: infinite, infinite;
+        }
+        .heart:nth-child(2) { 
+            animation-delay: 0.6s; 
+            left: 30%;
+            animation-name: floatHeart, heartPulse;
+            animation-duration: 3s, 1.8s;
+            animation-timing-function: ease-out, ease-in-out;
+            animation-iteration-count: infinite, infinite;
+        }
+        .heart:nth-child(3) { 
+            animation-delay: 1.2s; 
+            left: 40%;
+            animation-name: floatHeart, heartPulse;
+            animation-duration: 3s, 1.3s;
+            animation-timing-function: ease-out, ease-in-out;
+            animation-iteration-count: infinite, infinite;
+        }
+        .heart:nth-child(4) { 
+            animation-delay: 1.8s; 
+            left: 50%;
+            animation-name: floatHeart, heartPulse;
+            animation-duration: 3s, 1.6s;
+            animation-timing-function: ease-out, ease-in-out;
+            animation-iteration-count: infinite, infinite;
+        }
+        .heart:nth-child(5) { 
+            animation-delay: 2.4s; 
+            left: 60%;
+            animation-name: floatHeart, heartPulse;
+            animation-duration: 3s, 2s;
+            animation-timing-function: ease-out, ease-in-out;
+            animation-iteration-count: infinite, infinite;
+        }
 
         @keyframes floatHeart {
             0% {
                 opacity: 0;
-                transform: translateY(0);
+                transform: translateY(0) translateX(0) rotate(0deg) scale(0.5);
             }
             10% {
                 opacity: 1;
+            }
+            25% {
+                transform: translateY(-10px) translateX(-3px) rotate(-5deg) scale(0.8);
+            }
+            50% {
+                transform: translateY(-18px) translateX(3px) rotate(5deg) scale(1);
+            }
+            75% {
+                transform: translateY(-26px) translateX(-2px) rotate(-3deg) scale(0.9);
             }
             90% {
                 opacity: 1;
             }
             100% {
                 opacity: 0;
-                transform: translateY(-60px);
+                transform: translateY(-35px) translateX(2px) rotate(0deg) scale(0.6);
+            }
+        }
+
+        @keyframes heartPulse {
+            0%, 100% {
+                transform: scale(1);
+                filter: drop-shadow(0 0 8px rgba(255, 0, 100, 0.8))
+                        drop-shadow(0 0 15px rgba(255, 0, 100, 0.4));
+            }
+            50% {
+                transform: scale(1.15);
+                filter: drop-shadow(0 0 12px rgba(255, 0, 100, 1))
+                        drop-shadow(0 0 20px rgba(255, 0, 100, 0.6))
+                        drop-shadow(0 0 30px rgba(255, 105, 180, 0.4));
             }
         }
 
         .credit {
             text-align: center;
-            font-size: 0.875rem;
+            font-size: 0.75rem;
             color: #4b5563;
+            line-height: 1.2;
+        }
+
+        @media (max-width: 768px) {
+            .credit {
+                font-size: 0.7rem;
+            }
         }
 
         .credit .red-heart {
             color: #ef4444;
+            display: inline-block;
+            animation: heartBeat 1.5s ease-in-out infinite;
+            filter: drop-shadow(0 0 3px rgba(239, 68, 68, 0.6))
+                    drop-shadow(0 0 6px rgba(255, 0, 100, 0.4));
+            font-size: 1em;
+        }
+
+        @keyframes heartBeat {
+            0%, 100% {
+                transform: scale(1);
+            }
+            10% {
+                transform: scale(1.1);
+            }
+            20% {
+                transform: scale(1);
+            }
+            30% {
+                transform: scale(1.15);
+            }
+            40% {
+                transform: scale(1);
+            }
         }
 
         /* Confetti canvas */
@@ -734,8 +872,8 @@ document.body.addEventListener('click', enableMusic, { once: true });
                     <button class="btn btn-celebrate" id="celebrate-btn" aria-label="Celebrate with confetti">
                         🎉 Celebrate
                     </button>
-                    <button class="btn btn-photo" id="photo-btn" aria-label="Scroll to birthday photo">
-                        📸 View Photo
+                    <button class="btn btn-photo" id="photo-btn" aria-label="Scroll to birthday video">
+                        🎥 View Video
                     </button>
                 </div>
             </div>
@@ -744,12 +882,16 @@ document.body.addEventListener('click', enableMusic, { once: true });
             <div class="photo-column" id="photo-container">
                 <div class="photo-wrapper" id="photo-wrapper" tabindex="0" role="button" aria-label="Open birthday message">
                     <div class="photo-bg"></div>
-                    <img 
+                    <video 
                         src="" 
-                        alt="Birthday celebration photo"
+                        alt="Birthday celebration video"
                         class="photo"
                         id="birthday-photo"
-                    >
+                        autoplay
+                        loop
+                        muted
+                        playsinline
+                    ></video>
                     <div class="accent-1"></div>
                     <div class="accent-2"></div>
                 </div>
@@ -793,7 +935,7 @@ document.body.addEventListener('click', enableMusic, { once: true });
          */
         const CONFIG = {
             name: "Rishita",
-            photoSrc: "rishi.jpg",
+            photoSrc: "rishi.mp4",  // Change this to your video filename
             // The exact Telugu-English mixed message you provided (preserves newlines and lines)
             messageRaw: `Hi Rishi! 💖\n\nHappy Birthday ra! 🎉\nI hope neku chala dreams unai avi achieve chesi, Amma Nanna ni baga chusukuntav ani korukuntunna. 💫\nneku success fast ga ravali ani korukuntuna e visyam lo first person neney unta !.\nAppudu nuvvu navvuthuntene baguntav , aa sad face asalu set kadhu papa neku, ok na! 😄\n\nI know birthday ante naaku special kadhu...\nandhuku antey birthday antey stories petesi  cakes cut chesesi, avani nak theliyav ! adi Birthday aina normal Day aina nuv naku epudu okatey\nNuvvu na heart lo oka manchi position lo unnav, and adhi epatiki alane untundi nuv antha varaku nanu thisukunavo naku theliayadhu. ❤️\n\nNenu apudu neku unna, unta kudaaa.\nEmaina situation lo low feel avvakunda undu, ok na?\nAmma Nanna ni nuvve chusukovali ani cheppav kada — kastapadu, success tho vallani proud ga feel ayela chudu.\n\nIdhi chinna message anthey ok na...\nAll the best Amma! Koncham navvu le baguntav` 
         };
@@ -801,7 +943,7 @@ document.body.addEventListener('click', enableMusic, { once: true });
         // Apply configuration to visible parts
         document.getElementById('birthday-name').textContent = CONFIG.name;
         document.getElementById('birthday-photo').src = CONFIG.photoSrc;
-        document.getElementById('birthday-photo').alt = `Birthday celebration photo for ${CONFIG.name}`;
+        document.getElementById('birthday-photo').alt = `Birthday celebration video for ${CONFIG.name}`;
         document.getElementById('footer-name').textContent = CONFIG.name;
 
         // set the short message in hero area (keeps original feel)
@@ -853,6 +995,14 @@ document.body.addEventListener('click', enableMusic, { once: true });
             if (e.key === 'Escape' && modalBackdrop.classList.contains('show')) {
                 hideMessageModal();
             }
+        });
+
+        // Celebrate button handler
+        document.getElementById('celebrate-btn').addEventListener('click', startConfetti);
+
+        // View Video button handler - scroll to video
+        document.getElementById('photo-btn').addEventListener('click', () => {
+            document.getElementById('photo-container').scrollIntoView({ behavior: 'smooth', block: 'center' });
         });
 
         /**
