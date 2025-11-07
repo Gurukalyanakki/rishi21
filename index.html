@@ -14,7 +14,7 @@
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
             min-height: 100vh;
-            background: linear-gradient(135deg, #fce7f3 0%, #f3e8ff 50%, #dbeafe 100%);
+            background: linear-gradient(135deg, #fce7f3 0%, #f3e8ff 25%, #fce7f3 50%, #dbeafe 75%, #f0abfc 100%);
             background-size: 400% 400%;
             animation: gradientShift 15s ease infinite;
             overflow-x: hidden;
@@ -73,7 +73,7 @@
         .heading {
             font-size: 2.5rem;
             font-weight: bold;
-            background: linear-gradient(45deg, #db2777, #9333ea, #2563eb, #ec4899, #db2777);
+            background: linear-gradient(45deg, #ff006e, #d946ef, #8b5cf6, #3b82f6, #06b6d4, #ff006e);
             background-size: 300% 300%;
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
@@ -81,7 +81,7 @@
             line-height: 1.2;
             margin-bottom: 1.5rem;
             animation: fadeInUp 0.6s ease-out 0.2s both, gradientFlow 5s ease infinite;
-            filter: drop-shadow(0 0 20px rgba(219, 39, 119, 0.3));
+            filter: drop-shadow(0 0 25px rgba(255, 0, 110, 0.5)) drop-shadow(0 0 40px rgba(139, 92, 246, 0.3));
             cursor: default;
             transition: transform 0.3s ease;
         }
@@ -116,20 +116,22 @@
         }
 
         .name {
-            color: #db2777;
+            color: #ff006e;
             display: block;
             animation: textGlow 2s ease-in-out infinite;
         }
 
         @keyframes textGlow {
             0%, 100% {
-                text-shadow: 0 0 10px rgba(219, 39, 119, 0.5),
-                             0 0 20px rgba(219, 39, 119, 0.3);
+                text-shadow: 0 0 15px rgba(255, 0, 110, 0.6),
+                             0 0 30px rgba(217, 70, 239, 0.4),
+                             0 0 45px rgba(139, 92, 246, 0.2);
             }
             50% {
-                text-shadow: 0 0 20px rgba(219, 39, 119, 0.8),
-                             0 0 40px rgba(219, 39, 119, 0.5),
-                             0 0 60px rgba(219, 39, 119, 0.3);
+                text-shadow: 0 0 25px rgba(255, 0, 110, 1),
+                             0 0 50px rgba(217, 70, 239, 0.7),
+                             0 0 75px rgba(139, 92, 246, 0.4),
+                             0 0 100px rgba(59, 130, 246, 0.2);
             }
         }
 
@@ -205,35 +207,49 @@
         }
 
         .btn-celebrate {
-            background: linear-gradient(to right, #ec4899, #9333ea);
+            background: linear-gradient(135deg, #ff006e, #d946ef, #8b5cf6);
             color: white;
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1),
+                        0 0 20px rgba(255, 0, 110, 0.3);
         }
 
         .btn-celebrate:hover {
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1),
-                        0 0 30px rgba(236, 72, 153, 0.5);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15),
+                        0 0 40px rgba(255, 0, 110, 0.6),
+                        0 0 60px rgba(217, 70, 239, 0.4);
             transform: scale(1.05) rotate(-2deg);
             animation: buttonPulse 0.6s ease infinite;
+            background: linear-gradient(135deg, #ff0080, #ff006e, #d946ef);
         }
 
         @keyframes buttonPulse {
-            0%, 100% { box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 0 30px rgba(236, 72, 153, 0.5); }
-            50% { box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 0 50px rgba(236, 72, 153, 0.8); }
+            0%, 100% { 
+                box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15), 
+                           0 0 40px rgba(255, 0, 110, 0.6),
+                           0 0 60px rgba(217, 70, 239, 0.4); 
+            }
+            50% { 
+                box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15), 
+                           0 0 60px rgba(255, 0, 110, 0.9),
+                           0 0 80px rgba(217, 70, 239, 0.6); 
+            }
         }
 
         .btn-photo {
-            background: white;
-            color: #9333ea;
-            border: 2px solid #e9d5ff;
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            background: linear-gradient(135deg, #ffffff 0%, #fae8ff 100%);
+            color: #8b5cf6;
+            border: 2px solid #d946ef;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1),
+                        0 0 15px rgba(139, 92, 246, 0.2);
         }
 
         .btn-photo:hover {
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1),
-                        0 0 30px rgba(147, 51, 234, 0.5);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15),
+                        0 0 40px rgba(139, 92, 246, 0.6),
+                        0 0 60px rgba(217, 70, 239, 0.4);
             transform: scale(1.05) rotate(2deg);
-            background: linear-gradient(135deg, #ffffff 0%, #fce7f3 100%);
+            background: linear-gradient(135deg, #fae8ff 0%, #fce7f3 100%);
+            border-color: #a855f7;
         }
 
         /* Right column photo */
@@ -262,11 +278,16 @@
         .photo-bg {
             position: absolute;
             inset: -1rem;
-            background: linear-gradient(to right, #f472b6, #a78bfa, #60a5fa);
+            background: linear-gradient(135deg, #ff006e, #d946ef, #8b5cf6, #06b6d4);
             border-radius: 1.5rem;
-            filter: blur(40px);
-            opacity: 0.3;
-            animation: pulse 2s infinite;
+            filter: blur(50px);
+            opacity: 0.4;
+            animation: pulse 2s infinite, bgRotate 8s linear infinite;
+        }
+
+        @keyframes bgRotate {
+            0% { filter: blur(50px) hue-rotate(0deg); }
+            100% { filter: blur(50px) hue-rotate(360deg); }
         }
 
         @keyframes pulse {
@@ -281,15 +302,17 @@
             aspect-ratio: 16 / 9;
             object-fit: cover;
             border-radius: 1.5rem;
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.3),
+                        0 0 40px rgba(255, 0, 110, 0.2);
             transition: transform 0.3s ease;
-            border: 4px solid transparent;
+            border: 5px solid transparent;
             background: linear-gradient(white, white) padding-box,
-                        linear-gradient(45deg, #ec4899, #8b5cf6, #3b82f6, #ec4899) border-box;
+                        linear-gradient(45deg, #ff006e, #d946ef, #8b5cf6, #06b6d4, #ff006e) border-box;
             background-size: 300% 300%;
             animation: borderGlow 4s ease infinite;
             display: block;
             max-width: 100%;
+            pointer-events: none;
         }
 
         @media (max-width: 640px) {
@@ -305,8 +328,9 @@
 
         .photo:hover {
             transform: rotate(2deg) scale(1.02);
-            box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.35),
-                        0 0 50px rgba(236, 72, 153, 0.4);
+            box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.4),
+                        0 0 60px rgba(255, 0, 110, 0.6),
+                        0 0 80px rgba(217, 70, 239, 0.4);
         }
 
         .accent-1 {
@@ -315,11 +339,16 @@
             right: -1rem;
             width: 6rem;
             height: 6rem;
-            background: #fbbf24;
+            background: radial-gradient(circle, #fbbf24, #fb923c);
             border-radius: 50%;
-            filter: blur(40px);
-            opacity: 0.5;
-            animation: bounce 3s infinite;
+            filter: blur(45px);
+            opacity: 0.6;
+            animation: bounce 3s infinite, colorShift1 6s ease-in-out infinite;
+        }
+
+        @keyframes colorShift1 {
+            0%, 100% { background: radial-gradient(circle, #fbbf24, #fb923c); }
+            50% { background: radial-gradient(circle, #fb923c, #f59e0b); }
         }
 
         .accent-2 {
@@ -328,11 +357,16 @@
             left: -1rem;
             width: 8rem;
             height: 8rem;
-            background: #f472b6;
+            background: radial-gradient(circle, #ff006e, #d946ef);
             border-radius: 50%;
-            filter: blur(40px);
-            opacity: 0.5;
-            animation: bounce 4s infinite 1s;
+            filter: blur(45px);
+            opacity: 0.6;
+            animation: bounce 4s infinite 1s, colorShift2 6s ease-in-out infinite;
+        }
+
+        @keyframes colorShift2 {
+            0%, 100% { background: radial-gradient(circle, #ff006e, #d946ef); }
+            50% { background: radial-gradient(circle, #d946ef, #8b5cf6); }
         }
 
         @keyframes bounce {
@@ -365,13 +399,34 @@
 
         .modal {
             width: min(680px, 95%);
-            background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(255,255,255,0.92));
+            background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(252,231,243,0.95));
             border-radius: 1rem;
             padding: 1.5rem;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3),
+                        0 0 40px rgba(255, 0, 110, 0.15);
+            border: 1px solid rgba(217, 70, 239, 0.2);
             transform: translateY(20px) scale(0.98);
             transition: transform 220ms ease, opacity 220ms ease;
             opacity: 0;
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+
+        @media (max-width: 768px) {
+            .modal {
+                width: 85%;
+                max-height: 70vh;
+                padding: 1rem;
+                border-radius: 0.75rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .modal {
+                width: 90%;
+                max-height: 65vh;
+                padding: 0.875rem;
+            }
         }
 
         .modal-backdrop.show .modal {
@@ -393,6 +448,12 @@
             color: #111827;
         }
 
+        @media (max-width: 768px) {
+            .modal-title {
+                font-size: 1.1rem;
+            }
+        }
+
         .modal-close {
             background: transparent;
             border: none;
@@ -408,6 +469,19 @@
             white-space: pre-line; /* preserve newlines */
         }
 
+        @media (max-width: 768px) {
+            .modal-body {
+                font-size: 0.9rem;
+                line-height: 1.5;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .modal-body {
+                font-size: 0.85rem;
+            }
+        }
+
         .modal-footer {
             margin-top: 1rem;
             display: flex;
@@ -420,9 +494,17 @@
             border-radius: 999px;
             border: none;
             cursor: pointer;
-            background: #e9d5ff;
-            color: #5b21b6;
+            background: linear-gradient(135deg, #d946ef, #a855f7);
+            color: white;
             font-weight: 600;
+            box-shadow: 0 4px 12px rgba(217, 70, 239, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .btn-close-modal:hover {
+            background: linear-gradient(135deg, #e879f9, #d946ef);
+            box-shadow: 0 6px 20px rgba(217, 70, 239, 0.5);
+            transform: scale(1.05);
         }
 
         /* Footer */
@@ -432,10 +514,12 @@
             left: 0;
             right: 0;
             padding: 0.5rem 1rem;
-            background: rgba(255, 255, 255, 0.85);
-            backdrop-filter: blur(8px);
-            border-top: 1px solid #e9d5ff;
+            background: linear-gradient(to top, rgba(252, 231, 243, 0.9), rgba(255, 255, 255, 0.85));
+            backdrop-filter: blur(12px);
+            border-top: 2px solid transparent;
+            border-image: linear-gradient(to right, #ff006e, #d946ef, #8b5cf6) 1;
             z-index: 10;
+            box-shadow: 0 -4px 20px rgba(255, 0, 110, 0.1);
         }
 
         @media (max-width: 768px) {
@@ -620,6 +704,7 @@
             height: 100%;
             pointer-events: none;
             z-index: 1000;
+            filter: drop-shadow(0 0 3px rgba(255, 0, 110, 0.3));
         }
 
         .hidden {
@@ -643,6 +728,8 @@
             bottom: -150px;
             font-size: 3rem;
             animation: floatUp 12s ease-in infinite;
+            filter: drop-shadow(0 0 10px rgba(255, 0, 110, 0.5))
+                    drop-shadow(0 0 20px rgba(217, 70, 239, 0.3));
         }
 
         .balloon:nth-child(1) { left: 10%; animation-delay: 0s; }
@@ -688,6 +775,8 @@
             font-size: 1.5rem;
             animation: sparkleFloat 8s ease-in-out infinite;
             opacity: 0;
+            filter: drop-shadow(0 0 8px rgba(255, 215, 0, 0.8))
+                    drop-shadow(0 0 15px rgba(255, 255, 255, 0.6));
         }
 
         .sparkle:nth-child(1) { left: 5%; top: 10%; animation-delay: 0s; }
@@ -717,6 +806,8 @@
             animation: popperBurst 3s ease-out infinite;
             opacity: 0;
             z-index: 6;
+            filter: drop-shadow(0 0 12px rgba(255, 0, 110, 0.7))
+                    drop-shadow(0 0 24px rgba(217, 70, 239, 0.5));
         }
 
         .popper-left {
@@ -764,8 +855,11 @@
             opacity: 0;
         }
 
-        .glow-particle:nth-child(odd) { background: radial-gradient(circle, #fbbf24, transparent); }
-        .glow-particle:nth-child(even) { background: radial-gradient(circle, #f472b6, transparent); }
+        .glow-particle:nth-child(1n) { background: radial-gradient(circle, #ff006e, transparent); }
+        .glow-particle:nth-child(2n) { background: radial-gradient(circle, #d946ef, transparent); }
+        .glow-particle:nth-child(3n) { background: radial-gradient(circle, #8b5cf6, transparent); }
+        .glow-particle:nth-child(4n) { background: radial-gradient(circle, #06b6d4, transparent); }
+        .glow-particle:nth-child(5n) { background: radial-gradient(circle, #fbbf24, transparent); }
 
         @keyframes particleFloat {
             0%, 100% {
@@ -785,6 +879,9 @@
             z-index: 9999;
             font-size: 1.2rem;
             animation: cursorStarFade 1s ease-out forwards;
+            filter: drop-shadow(0 0 6px rgba(255, 215, 0, 0.9))
+                    drop-shadow(0 0 12px rgba(255, 255, 255, 0.6))
+                    drop-shadow(0 0 18px rgba(139, 92, 246, 0.4));
         }
 
         @keyframes cursorStarFade {
@@ -811,17 +908,29 @@ Your browser does not support the audio element.
 
 
 <script>
-// Autoplay background music once user interacts with the page
+// Autoplay background music with better handling
 const bgMusic = document.getElementById('bg-music');
+bgMusic.volume = 0.5; // Set to 50% volume
+
 function enableMusic() {
-bgMusic.play().catch(() => {
-console.log('Autoplay blocked, waiting for interaction.');
-});
+    bgMusic.play().catch((error) => {
+        console.log('Autoplay blocked, waiting for user interaction:', error);
+    });
 }
 
+// Try to autoplay immediately
+enableMusic();
 
-// Play when user clicks anywhere
-document.body.addEventListener('click', enableMusic, { once: true });
+// Also try on first user interaction (click, touch, or keydown)
+const startMusic = () => {
+    if (bgMusic.paused) {
+        bgMusic.play().catch(() => {});
+    }
+};
+
+document.body.addEventListener('click', startMusic, { once: true });
+document.body.addEventListener('touchstart', startMusic, { once: true });
+document.body.addEventListener('keydown', startMusic, { once: true });
 </script>
 </body>
 <body>
@@ -942,12 +1051,23 @@ document.body.addEventListener('click', enableMusic, { once: true });
 
         // Apply configuration to visible parts
         document.getElementById('birthday-name').textContent = CONFIG.name;
-        document.getElementById('birthday-photo').src = CONFIG.photoSrc;
-        document.getElementById('birthday-photo').alt = `Birthday celebration video for ${CONFIG.name}`;
+        const birthdayVideo = document.getElementById('birthday-photo');
+        birthdayVideo.src = CONFIG.photoSrc;
+        birthdayVideo.alt = `Birthday celebration video for ${CONFIG.name}`;
         document.getElementById('footer-name').textContent = CONFIG.name;
 
+        // Ensure video keeps playing and doesn't stop
+        birthdayVideo.addEventListener('pause', function() {
+            this.play();
+        });
+
+        // Start video on page load
+        birthdayVideo.play().catch(() => {
+            console.log('Video autoplay blocked');
+        });
+
         // set the short message in hero area (keeps original feel)
-        document.getElementById('birthday-message').textContent = `Happy Birthday ra! Click the photo to read a small personal message.`;
+        document.getElementById('birthday-message').textContent = `Happy Birthday ra! Click the video to read a small personal message.`;
 
         // Modal element refs
         const modalBackdrop = document.getElementById('modal-backdrop');
@@ -1012,10 +1132,16 @@ document.body.addEventListener('click', enableMusic, { once: true });
             constructor(x, y) {
                 this.x = x;
                 this.y = y;
-                this.size = Math.random() * 8 + 4;
+                this.size = Math.random() * 10 + 5;
                 this.speedY = Math.random() * 3 + 2;
                 this.speedX = Math.random() * 4 - 2;
-                this.color = `hsl(${Math.random() * 360}, 100%, 60%)`;
+                // Enhanced vibrant colors: hot pink, purple, blue, cyan, yellow, orange
+                const colors = [
+                    '#ff006e', '#d946ef', '#8b5cf6', '#3b82f6', 
+                    '#06b6d4', '#fbbf24', '#fb923c', '#f472b6',
+                    '#a855f7', '#ec4899', '#10b981', '#f59e0b'
+                ];
+                this.color = colors[Math.floor(Math.random() * colors.length)];
                 this.rotation = Math.random() * 360;
                 this.rotationSpeed = Math.random() * 10 - 5;
                 this.gravity = 0.15;
